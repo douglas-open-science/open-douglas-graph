@@ -402,6 +402,47 @@ async function renderGraph(graph: HTMLElement, fullSlug: FullSlug) {
     })
   }
 
+  // hiding labels of nodes with certain tags
+  const hiddenLabelTags = new Set([
+    "ResearchObjectType:publication",
+    "ResearchObjectType:preprint",
+    "ResearchObjectType:postprint",
+    "ResearchObjectType:poster",
+    "ResearchObjectType:presentation",
+    "ResearchObjectType:pre-registration",
+    "ResearchObjectType:news-article",
+    "ResearchObjectType:multimedia",
+  ].map((t) => normalizeTag(t)))
+
+  function normalizeTag(tag: string): string {
+    return tag.replace(/^#/, "").replace(/^tags\//, "").trim().toLowerCase()
+  }
+
+  function getDetailsForId(id: string | undefined) {
+    if (!id) return undefined
+    const direct = data.get(id as never)
+    if (direct) return direct
+
+    const normalizedId = id.replace(/^\/|\/$/g, "")
+    for (const [key, value] of data.entries()) {
+      const k = String(key).replace(/^\/|\/$/g, "")
+      if (k === normalizedId || k.replace(/\/index$/, "") === normalizedId) {
+        return value
+      }
+    }
+    return undefined
+  }
+
+  function hasHiddenLabelTag(n: (typeof nodeRenderData)[number]): boolean {
+    const sim = n.simulationData as unknown as { id?: string; tags?: string[] } | undefined
+    const rawTags: string[] =
+      sim?.tags ??
+      (sim?.id ? data.get(sim.id as never)?.tags : undefined) ??
+      []
+
+    return rawTags.some((tag) => hiddenLabelTags.has(normalizeTag(tag)))
+  }
+
   function renderLabels() {
     tweens.get("label")?.stop()
     const tweenGroup = new TweenGroup()
@@ -422,10 +463,22 @@ async function renderGraph(graph: HTMLElement, fullSlug: FullSlug) {
       // Show labels for the hovered node AND all direct neighbours.
       // n.active is set to true for both by updateHoverInfo().
       // Upstream only showed the exact hovered node (hoveredNodeId === nodeId).
+
+      // Also hide tags
+      const hideLabel = hasHiddenLabelTag(n)
+      if (n.label?.text === "Isabel O.L. Bacellar") {
+        const sim = n.simulationData as unknown as Record<string, unknown> | undefined
+        console.log("simulationData keys:", sim ? Object.keys(sim) : null)
+        console.log("simulationData:", sim)
+      }
+
+
+
       if (n.active) {
         tweenGroup.add(
           new Tweened<Text>(n.label).to(
             {
+              // Use `0` to keep hidden even on hover/active, or `hideLabel ? 0 : 1` to reveal on hover
               alpha: 1,
               scale: { x: activeScale, y: activeScale },
             },
@@ -436,7 +489,7 @@ async function renderGraph(graph: HTMLElement, fullSlug: FullSlug) {
         tweenGroup.add(
           new Tweened<Text>(n.label).to(
             {
-              alpha: restingAlpha,
+              alpha: hideLabel ? 0 : restingAlpha,
               scale: { x: defaultScale, y: defaultScale },
             },
             100,
@@ -616,6 +669,10 @@ async function renderGraph(graph: HTMLElement, fullSlug: FullSlug) {
       active: false,
     }
 
+    if (hasHiddenLabelTag(nodeRenderDatum)) {
+      label.alpha = 0
+    }
+
     nodeRenderData.push(nodeRenderDatum)
   }
 
@@ -701,6 +758,12 @@ async function renderGraph(graph: HTMLElement, fullSlug: FullSlug) {
         const activeNodes = nodeRenderData.filter((n) => n.active).flatMap((n) => n.label)
 
         for (const label of labelsContainer.children) {
+          const datum = nodeRenderData.find((d) => d.label === label)
+          if (datum && hasHiddenLabelTag(datum) && !datum.active) {
+            label.alpha = 0
+            continue
+          }
+
           if (!activeNodes.includes(label)) {
             label.alpha = scaleOpacity
           }
