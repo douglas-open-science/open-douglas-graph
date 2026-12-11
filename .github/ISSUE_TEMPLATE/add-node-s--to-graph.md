@@ -17,8 +17,8 @@ Use this template to propose or document a new node in the graph, including any 
 
 ### Connected Nodes & Relationships
 <!-- List existing nodes to link to, as well as any new connected nodes that should be created alongside this one. Use the filenames to indicate which node is the parent node (and will therefore need to be modified to create the link). -->
-- Links to existing node via `[[Parent]]` <!-- edge type --> `[[Child]]`
-- Links to new node via `[[Parent]]` <!-- edge type --> `[[Child]]`
+- Links to existing node via `[[Parent]]` < edge type > `[[Child]]`
+- Links to new node via `[[Parent]]` < edge type > `[[Child]]`
 
 ### Sources / References
 <!-- Links, documentation, or records supporting this node and its connections. You can also tag GitHub users who may have relevant information regarding this node, but please provide context if you do so (e.g. GitHub profile of Researcher linked to this node) -->
