@@ -9,7 +9,7 @@ tags:
 ---
 # Open Douglas Graph
 
-The Open Douglas Graph maps the research landscape at the [[Douglas Mental Health University Institute]] through nodes and edges representing elements of the research cycle, each explained in plain language and connected by controlled relationships: a [[ResearchOutput]] is [[AuthoredBy]] a [[Researcher]] and may be [[SupportedBy]] a [[FundingSource]] or an [[Organization]]. To understand more about node and edge types, as well as how to contribute to the Open Douglas Graph, read on below.
+The Open Douglas Graph maps the research landscape at the [[05dk2r620|Douglas Mental Health University Institute]] through nodes and edges representing elements of the research cycle, with a particular focus on how research connects to [open science practices and principles](https://douglas.research.mcgill.ca/open-science-douglas/). To learn more about research at the Douglas and the ways researchers, research infrastructure, and research outcomes connect to each other, explore the graph below. To learn more about the vocabulary used in describing graph elements (or how to contribute to this project), visit our [documentation site](https://douglas-open-science.github.io/graph-docs/).
 
 <div class="hero-graph-outer">
 <div class="hero-graph-container" data-cfg='{"depth":-1,"drag":true,"zoom":true,"scale":0.95,"repelForce":0.3,"centerForce":0.7,"linkDistance":150,"fontSize":1,"opacityScale":1,"showTags":false,"focusOnHover":true,"enableRadial":false,"initialZoom":0.9,"removeTags":[]}'></div>
@@ -42,21 +42,6 @@ A set of widgets helps you explore the graph as you click on various nodes and p
 - **Tags** lists the node's type and domain tags, each clickable to see every other node that shares it.
 - **Table of Contents** provides quick in-page navigation.
 - **Backlinks** shows which other nodes link to the current one.
-
-## Where to start
-
-- [[type:edge]] is a presentation-ready explanation of the reason and design of this website.
-- [[Glossary]] is an A-Z index of every entry, acronym, and alias.
-- [[Vocabulary]] lists all entity types, domains, and relationship (edge) labels.
-
-## Contributing
-Brief overview with sublinks to pages such as [[Contributing]].
-
-### Inclusion
-To maintain institutional relevance, all nodes must be connected to a [[Researcher]] at the [[Douglas Mental Health University Institute]] by a shortest path length of at most three edges. 
-
-### Accuracy
-If you find a mistake in the Open Douglas Graph, please open an issue in our GitHub repo using the *Correction* template.
 
 ## Citing
 [to be added when Zenodo entry created]
