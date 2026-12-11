@@ -84,7 +84,7 @@ export const defaultContentPageLayout: PageLayout = {
     // Component.ArticleTitle(),
     // Component.ContentMeta(),
     // Component.TagList(),
-    Component.FrontmatterFields({ keys: ["website"] }),
+    Component.FrontmatterFields({ keys: ["DOI","ROR","RRID","website"] }),
   ],
   left: [
     Component.MobileOnly(GraphOnContentPages),
